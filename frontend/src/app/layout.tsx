@@ -1,20 +1,27 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Khand } from 'next/font/google';
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
 import { ThemeProvider } from '../context/ThemeContext';
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  variable: '--font-sans',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
   display: 'swap',
 });
 
-const khand = Khand({
+const plusJakartaSans = Plus_Jakarta_Sans({
+  weight: ['500', '600', '700', '800'],
+  subsets: ['latin'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
-  variable: '--font-heading',
+  variable: '--font-jetbrains',
   display: 'swap',
 });
 
@@ -22,11 +29,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#07080C' },
-    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
-  ],
-  colorScheme: 'dark light',
+  themeColor: '#FFFFFF',
+  colorScheme: 'light',
 };
 
 export const metadata: Metadata = {
@@ -207,7 +211,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html
+      lang="en"
+      className={`scroll-smooth ${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <link rel="icon" href="/images/ink_fav.png" type="image/png" />
         <link rel="shortcut icon" href="/images/ink_fav.png" type="image/png" />
@@ -221,7 +228,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebSite) }}
         />
       </head>
-      <body className={`${inter.variable} ${khand.variable} antialiased selection:bg-rose-500/30 selection:text-white font-sans`}>
+      <body className="antialiased bg-white text-slate-900 selection:bg-rose-100 selection:text-rose-900 font-sans">
         <ThemeProvider>
           {children}
           <Toaster
@@ -229,15 +236,16 @@ export default function RootLayout({
             toastOptions={{
               duration: 4000,
               style: {
-                background: '#090C16',
-                color: '#FFFFFF',
-                border: '1px solid rgba(244, 63, 94, 0.3)',
+                background: '#FFFFFF',
+                color: '#0F172A',
+                border: '1px solid #E2E8F0',
+                boxShadow: '0 10px 25px rgba(15, 23, 42, 0.08)',
                 borderRadius: '12px',
-                fontFamily: 'Inter, sans-serif',
+                fontFamily: 'var(--font-inter), Inter, sans-serif',
               },
               success: {
                 iconTheme: {
-                  primary: '#F43F5E',
+                  primary: '#E11D48',
                   secondary: '#FFFFFF',
                 },
               },

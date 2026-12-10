@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Premier digital innovation agency architecting custom software, growth funnels, and autonomous AI & Machine Learning automation systems.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#07080C',
-    theme_color: '#07080C',
+    background_color: '#FFFFFF',
+    theme_color: '#FFFFFF',
     icons: [
       {
         src: '/images/ink_fav.png',
