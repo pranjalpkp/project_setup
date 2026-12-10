@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Inter, Manrope } from 'next/font/google';
 import './globals.css';
 import { Toaster } from 'react-hot-toast';
 import { ThemeProvider } from '../context/ThemeContext';
@@ -11,17 +11,10 @@ const inter = Inter({
   display: 'swap',
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const manrope = Manrope({
   weight: ['500', '600', '700', '800'],
   subsets: ['latin'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['latin'],
-  variable: '--font-jetbrains',
+  variable: '--font-manrope',
   display: 'swap',
 });
 
@@ -35,10 +28,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: 'Ink Urban | Custom Software Development, Growth & Marketing, and AI & ML Automation Agency',
+    default: 'Ink Urban | Custom Software Engineering, Cloud Platforms & Applied AI',
     template: '%s | Ink Urban',
   },
-  description: 'Ink Urban is a premier digital engineering and growth innovation agency. We architect custom software and SaaS platforms, engineer high-converting marketing funnels, and deploy autonomous AI & Machine Learning automation systems worldwide.',
+  description: 'Ink Urban is a custom software engineering and applied AI consultancy. We architect full-stack SaaS platforms, distributed cloud APIs, and enterprise AI automation systems worldwide.',
   applicationName: 'Ink Urban',
   referrer: 'origin-when-cross-origin',
   keywords: [
@@ -87,8 +80,8 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: 'Ink Urban | Custom Software Development, Growth & Marketing, and AI & ML Automation Agency',
-    description: 'We engineer custom full-stack software, accelerate conversion & marketing growth, and deploy autonomous AI & Machine Learning systems for high-growth enterprises worldwide.',
+    title: 'Ink Urban | Custom Software Engineering, Cloud Platforms & Applied AI',
+    description: 'Full-stack SaaS platforms, distributed cloud microservices, and private AI automation systems engineered for production.',
     url: 'https://inkurban.in',
     siteName: 'Ink Urban LLP',
     images: [
@@ -104,8 +97,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ink Urban | Custom Software, Growth & AI/ML Automation Agency',
-    description: 'Bespoke software engineering, high-converting growth funnels, and autonomous AI & Machine Learning pipelines.',
+    title: 'Ink Urban | Custom Software, Cloud & Applied AI Engineering',
+    description: 'Bespoke software engineering, scalable cloud platforms, and enterprise AI automation pipelines.',
     images: ['/images/ink_logo.png'],
     creator: '@inkurban',
   },
@@ -213,7 +206,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={`scroll-smooth ${inter.variable} ${manrope.variable}`}
     >
       <head>
         <link rel="icon" href="/images/ink_fav.png" type="image/png" />

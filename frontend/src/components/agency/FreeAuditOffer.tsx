@@ -1,12 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import {
-  DocumentMagnifyingGlassIcon,
-  ClockIcon,
-  ShieldCheckIcon,
-  SparklesIcon,
-} from '@heroicons/react/24/outline';
 import toast from 'react-hot-toast';
 import { useAgencyModals } from '@/components/agency/SiteShell';
 
@@ -33,13 +27,13 @@ export const FreeAuditOffer: React.FC<FreeAuditOfferProps> = ({ onOpenAuditModal
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: 'Quick Audit Request',
+          name: 'Quick Architecture Review Request',
           email: 'audit-request@lead.inkurban.in',
           websiteUrl,
-          industry: 'Full-Stack & Growth Audit',
+          industry: 'System & Architecture Review',
         }),
       });
-      toast.success('Audit Request Queued! Opening details drawer...');
+      toast.success('Review Request Queued! Opening details drawer...');
       handleAudit();
     } catch {
       handleAudit();
@@ -52,56 +46,41 @@ export const FreeAuditOffer: React.FC<FreeAuditOfferProps> = ({ onOpenAuditModal
     <section
       id="audit-offer"
       aria-labelledby="audit-offer-heading"
-      className="py-16 sm:py-20 bg-white relative border-t border-slate-200"
+      className="py-16 sm:py-24 bg-white border-b border-slate-200/80"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-slate-50 bg-dot-pattern p-6 sm:p-10 lg:p-12 border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left Narrative */}
-          <div className="lg:col-span-7 space-y-4 text-center lg:text-left">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white border border-rose-200 text-rose-700 text-xs font-semibold uppercase tracking-wider shadow-xs">
-              <DocumentMagnifyingGlassIcon className="w-4 h-4 text-rose-600 flex-shrink-0" aria-hidden="true" />
-              <span>Complimentary Diagnostic Audit</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="luxury-panel rounded-3xl bg-slate-50/70 p-5 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-center">
+          <div className="lg:col-span-7 space-y-3.5 text-left">
+            <div className="inline-flex items-center space-x-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+              <span className="w-5 h-[1.5px] bg-[#E11D48]" aria-hidden="true" />
+              <span>Architecture &amp; Scoping Review</span>
             </div>
-
             <h2
               id="audit-offer-heading"
-              className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 leading-tight"
+              className="font-heading text-2xl sm:text-4xl font-bold text-slate-900 leading-tight"
             >
-              Need a Modernization Blueprint for Your{' '}
-              <span className="text-rose-600">Software, Funnels, or AI?</span>
+              Planning a new software build or modernizing legacy code?
             </h2>
-
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Before committing to a build, receive a personalized 15-minute video teardown by a senior engineer analyzing code debt, conversion leaks, and high-ROI AI opportunities.
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl">
+              Share your current product or company URL for a 15-minute engineering assessment covering system scalability, API bottlenecks, and applied AI opportunities.
             </p>
-
-            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-700 font-medium">
-              <div className="flex items-center space-x-1.5">
-                <SparklesIcon className="w-4 h-4 text-rose-600 flex-shrink-0" aria-hidden="true" />
-                <span>15-Min Video Teardown</span>
-              </div>
-              <div className="flex items-center space-x-1.5">
-                <ClockIcon className="w-4 h-4 text-slate-500 flex-shrink-0" aria-hidden="true" />
-                <span>24-Hour Turnaround</span>
-              </div>
-              <div className="flex items-center space-x-1.5">
-                <ShieldCheckIcon className="w-4 h-4 text-emerald-600 flex-shrink-0" aria-hidden="true" />
-                <span>100% Free &amp; NDA Safe</span>
-              </div>
+            <div className="pt-1 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500">
+              <span>Principal architect review</span>
+              <span>24-hour turnaround</span>
+              <span>Confidential under NDA</span>
             </div>
           </div>
 
-          {/* Right Form Card */}
           <div className="lg:col-span-5">
             <form
               onSubmit={handleQuickSubmit}
-              className="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-md space-y-3"
+              className="luxury-card p-5 sm:p-6 rounded-2xl space-y-3"
             >
               <label
                 htmlFor="quick-audit-url"
-                className="block text-xs font-bold uppercase tracking-wider text-slate-700 text-left"
+                className="block text-xs font-medium text-slate-700 text-left"
               >
-                Enter Your Platform URL
+                Your product or company URL
               </label>
               <input
                 id="quick-audit-url"
@@ -109,15 +88,15 @@ export const FreeAuditOffer: React.FC<FreeAuditOfferProps> = ({ onOpenAuditModal
                 required
                 value={websiteUrl}
                 onChange={(e) => setWebsiteUrl(e.target.value)}
-                placeholder="https://yourcompany.com"
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-base sm:text-sm focus:outline-none focus:bg-white focus:border-rose-600 focus:ring-2 focus:ring-rose-600/15 min-h-[48px]"
+                placeholder="https://app.yourcompany.com"
+                className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 min-h-[46px] transition-all"
               />
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full px-6 py-3.5 rounded-xl brand-gradient-bg text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer min-h-[48px] flex items-center justify-center"
+                className="btn-luxury-crimson w-full px-6 py-3 rounded-full font-medium text-sm cursor-pointer min-h-[46px]"
               >
-                {isSubmitting ? 'Queueing Audit...' : 'Get Free Video Audit'}
+                {isSubmitting ? 'Submitting...' : 'Request architecture review'}
               </button>
             </form>
           </div>

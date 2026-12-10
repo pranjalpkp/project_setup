@@ -1,15 +1,8 @@
 'use client';
 
 import React from 'react';
-import {
-  SparklesIcon,
-  BoltIcon,
-  ShieldCheckIcon,
-  CpuChipIcon,
-  ArrowRightIcon,
-  CheckCircleIcon,
-  XCircleIcon,
-} from '@heroicons/react/24/outline';
+import { motion } from 'framer-motion';
+import { ArrowUpRightIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
 import { SectionHeader } from '@/components/agency/SectionHeader';
 import { useAgencyModals } from '@/components/agency/SiteShell';
 
@@ -17,169 +10,205 @@ interface AuditTeardownProps {
   onOpenAuditModal?: () => void;
 }
 
+const benchmarkComparisons = [
+  {
+    metric: 'API Response Latency (P95)',
+    legacyLabel: '3,200 ms',
+    legacyWidth: '88%',
+    inkLabel: '< 250 ms',
+    inkWidth: '14%',
+    delta: '12.8x faster',
+  },
+  {
+    metric: 'Cloud Infrastructure Overhead',
+    legacyLabel: 'Unbounded',
+    legacyWidth: '82%',
+    inkLabel: 'Up to 65% leaner',
+    inkWidth: '30%',
+    delta: 'Auto-scaled',
+  },
+  {
+    metric: 'Production Release Cadence',
+    legacyLabel: 'Bi-weekly manual',
+    legacyWidth: '75%',
+    inkLabel: 'Daily CI/CD',
+    inkWidth: '18%',
+    delta: 'Zero downtime',
+  },
+  {
+    metric: 'Source Code & Data Ownership',
+    legacyLabel: 'Platform lock-in',
+    legacyWidth: '90%',
+    inkLabel: '100% GitHub IP',
+    inkWidth: '100%',
+    isFullBar: true,
+    delta: 'Full control',
+  },
+];
+
+const readinessMetrics = [
+  { label: 'Availability SLA', value: '99.99%' },
+  { label: 'P95 API Target', value: '< 250ms' },
+  { label: 'Security Model', value: 'Zero-Trust' },
+  { label: 'Code Handover', value: '100% IP' },
+];
+
+const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
+
 export const AuditTeardown: React.FC<AuditTeardownProps> = ({ onOpenAuditModal }) => {
   const { openAuditModal } = useAgencyModals();
   const handleAudit = onOpenAuditModal ?? openAuditModal;
-
-  const vitals = [
-    { label: 'Performance', score: '100' },
-    { label: 'Accessibility', score: '100' },
-    { label: 'Best Practices', score: '100' },
-    { label: 'SEO Authority', score: '100' },
-  ];
 
   return (
     <section
       id="craftsmanship"
       aria-labelledby="craftsmanship-heading"
-      className="py-16 sm:py-20 bg-slate-50 relative border-t border-slate-200"
+      className="py-16 sm:py-24 bg-white border-b border-slate-200/80"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         <SectionHeader
           headingId="craftsmanship-heading"
-          eyebrow="Engineering Standards & Reliability"
-          title="Built for Velocity,"
-          highlight="Security & High Conversion"
-          description="Why leading businesses partner with Ink Urban instead of struggling with slow legacy agencies or fragile template builders."
-          icon={<SparklesIcon className="w-3.5 h-3.5 text-rose-600" aria-hidden="true" />}
+          eyebrow="Engineering Standards"
+          title="Architected for scale,"
+          highlight="security, and maintainability."
+          description="We replace fragile monoliths and duct-taped integrations with clean, modular systems built to run reliably under production load."
         />
 
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Card 1: Lighthouse 100 Ring Gauges */}
-          <div className="lg:col-span-5 p-5 sm:p-7 rounded-3xl surface-card flex flex-col justify-between space-y-5 group">
-            <div className="space-y-4">
-              <div className="relative h-36 sm:h-40 rounded-2xl overflow-hidden border border-slate-200">
-                <img
-                  src="/images/diagnostic_speed_core.jpg"
-                  alt="High Performance Architecture Diagnostic by Ink Urban"
-                  className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/15 to-transparent" />
-                <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-white/95 border border-emerald-200 text-[10px] font-mono text-emerald-700 font-bold flex items-center space-x-1.5 shadow-xs">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span>100/100 Lighthouse Vitals</span>
-                </div>
-                <span className="absolute bottom-2.5 left-2.5 right-2.5 text-[11px] font-semibold text-white">
-                  Clean Modular Architecture Standards
-                </span>
-              </div>
-
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45, ease: LUXURY_EASE }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
+        >
+          {/* Left: Visual Benchmark Comparison Cards */}
+          <div className="lg:col-span-7 luxury-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
               <div>
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900">
-                  100/100 Core Web Vitals Standard
+                <h3 className="font-heading text-lg font-bold text-slate-900">
+                  Custom Architecture vs. Legacy Systems
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                  Sub-second page load times, 0.00 CLS zero layout shifts, and instant server-side hydration.
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Measured across production client deployments
                 </p>
+              </div>
+              <div className="flex items-center space-x-3 text-[11px] font-medium">
+                <span className="inline-flex items-center space-x-1.5 text-slate-500">
+                  <span className="w-2 h-2 rounded-full bg-slate-300" />
+                  <span>Legacy</span>
+                </span>
+                <span className="inline-flex items-center space-x-1.5 text-slate-900 font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-[#E11D48]" />
+                  <span>Ink Urban</span>
+                </span>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-              {vitals.map((gauge) => (
+            <div className="space-y-5">
+              {benchmarkComparisons.map((row) => (
                 <div
-                  key={gauge.label}
-                  className="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 flex flex-col items-center"
+                  key={row.metric}
+                  className="p-4 rounded-xl bg-slate-50/75 border border-slate-200/70 space-y-3"
                 >
-                  <div
-                    className="w-11 h-11 rounded-full p-[3px] flex items-center justify-center"
-                    style={{ background: 'conic-gradient(#059669 100%, #e2e8f0 0)' }}
-                  >
-                    <div className="w-full h-full rounded-full bg-white flex items-center justify-center font-heading font-extrabold text-sm text-emerald-700">
-                      {gauge.score}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs sm:text-sm font-semibold text-slate-900">
+                      {row.metric}
+                    </span>
+                    <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-full">
+                      {row.delta}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    {/* Legacy Bar */}
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-slate-500">
+                        <span>Legacy Monolith</span>
+                        <span className="font-medium tabular-nums">{row.legacyLabel}</span>
+                      </div>
+                      <div className="h-2 rounded-full bg-slate-200/80 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-slate-400/70"
+                          style={{ width: row.legacyWidth }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Ink Urban Bar */}
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-slate-900 font-semibold">
+                        <span>Ink Urban Stack</span>
+                        <span className="text-[#E11D48] tabular-nums">{row.inkLabel}</span>
+                      </div>
+                      <div className="h-2 rounded-full bg-slate-200/80 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${
+                            row.isFullBar ? 'bg-emerald-600' : 'bg-[#E11D48]'
+                          }`}
+                          style={{ width: row.inkWidth }}
+                        />
+                      </div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-slate-700 uppercase leading-tight">
-                    {gauge.label}
-                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Production Readiness Baseline Card */}
+          <div className="lg:col-span-5 luxury-card rounded-2xl p-5 sm:p-7 flex flex-col justify-between space-y-6 bg-slate-50/60">
+            <div className="space-y-2">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                Production Readiness
+              </div>
+              <h3 className="font-heading text-xl sm:text-2xl font-bold text-slate-900">
+                Enterprise Delivery Baseline
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Every application ships with automated CI/CD, OWASP security hygiene, structured telemetry, and full documentation.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              {readinessMetrics.map((m) => (
+                <div
+                  key={m.label}
+                  className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-xs space-y-1"
+                >
+                  <div className="text-[11px] font-medium text-slate-500">{m.label}</div>
+                  <div className="font-heading text-lg sm:text-xl font-bold text-slate-900 tabular-nums">
+                    {m.value}
+                  </div>
                 </div>
               ))}
             </div>
 
-            <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-              <span className="flex items-center space-x-1.5">
+            <div className="p-4 rounded-xl bg-white border border-slate-200/80 space-y-2.5 text-xs text-slate-700">
+              <div className="flex items-center space-x-2">
                 <CheckCircleIcon className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>Sub-0.4s Largest Contentful Paint</span>
-              </span>
-              <span className="font-mono text-slate-500 font-semibold">0.00 CLS</span>
-            </div>
-          </div>
-
-          {/* Card 2: Latency & Architecture Benchmark */}
-          <div className="lg:col-span-7 p-5 sm:p-7 rounded-3xl surface-card flex flex-col justify-between space-y-6">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="space-y-1">
-                <span className="text-[11px] font-mono text-rose-600 font-bold uppercase tracking-wider">
-                  Architecture &amp; Speed Benchmark
-                </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
-                  Custom Engineering vs. Legacy Fragility
-                </h3>
+                <span>OWASP defense-in-depth &amp; RBAC isolation</span>
               </div>
-              <span className="text-xs px-3 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-mono font-semibold">
-                P99 Latency
-              </span>
-            </div>
-
-            <div className="space-y-5 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200">
-              {/* Legacy Bar */}
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-slate-700 flex items-center space-x-1.5">
-                    <XCircleIcon className="w-4 h-4 text-rose-600 flex-shrink-0" />
-                    <span>Bloated Plugins &amp; Unoptimized Monoliths</span>
-                  </span>
-                  <span className="font-mono font-bold text-rose-600">3,800ms (High Churn)</span>
-                </div>
-                <div className="w-full h-3.5 rounded-full bg-white overflow-hidden border border-slate-200 p-0.5">
-                  <div className="h-full bg-rose-500/80 rounded-full w-[90%]" />
-                </div>
-              </div>
-
-              {/* Ink Urban Edge Bar */}
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-slate-900 flex items-center space-x-1.5">
-                    <CheckCircleIcon className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                    <span>Ink Urban High-Performance Architecture</span>
-                  </span>
-                  <span className="font-mono font-bold text-emerald-700">240ms (Instant Global)</span>
-                </div>
-                <div className="w-full h-3.5 rounded-full bg-white overflow-hidden border border-slate-200 p-0.5">
-                  <div className="h-full bg-emerald-600 rounded-full w-[14%]" />
-                </div>
+              <div className="flex items-center space-x-2">
+                <CheckCircleIcon className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+                <span>Automated Docker &amp; multi-region CI/CD</span>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 font-semibold flex items-center space-x-2.5">
-                <ShieldCheckIcon className="w-4 h-4 text-rose-600 flex-shrink-0" />
-                <span>Enterprise Security</span>
-              </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 font-semibold flex items-center space-x-2.5">
-                <CpuChipIcon className="w-4 h-4 text-rose-600 flex-shrink-0" />
-                <span>Autonomous AI</span>
-              </div>
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 font-semibold flex items-center space-x-2.5">
-                <BoltIcon className="w-4 h-4 text-rose-600 flex-shrink-0" />
-                <span>Sub-300ms APIs</span>
-              </div>
-            </div>
-
-            <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className="text-xs text-slate-600">
-                Want to benchmark your live codebase &amp; funnel speed?
+            <div className="pt-3 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="text-xs font-medium text-slate-600">
+                Modernize an existing system
               </span>
               <button
                 type="button"
                 onClick={handleAudit}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-rose-600 text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center space-x-1.5 cursor-pointer min-h-[44px]"
+                className="btn-luxury-primary w-full sm:w-auto inline-flex items-center justify-center space-x-1.5 px-5 py-2.5 rounded-full text-xs font-medium cursor-pointer min-h-[44px]"
               >
-                <span>Request Speed Audit</span>
-                <ArrowRightIcon className="w-3.5 h-3.5" />
+                <span>Review your architecture</span>
+                <ArrowUpRightIcon className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

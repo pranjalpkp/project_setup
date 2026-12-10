@@ -10,7 +10,7 @@ interface LegalPageShellProps {
   titlePrefix: string;
   titleAccent: string;
   subtitle: string;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -22,36 +22,32 @@ export function LegalPageShell({
   titlePrefix,
   titleAccent,
   subtitle,
-  icon,
   children,
 }: LegalPageShellProps) {
   return (
     <SiteShell>
-      <div className="pt-32 sm:pt-36 pb-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="space-y-4 text-left border-b border-slate-200 pb-8">
+      <div className="pt-28 sm:pt-36 pb-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="space-y-3 text-left border-b border-zinc-200 pb-8">
           <Link
             href="/"
-            className="inline-flex items-center space-x-2 text-xs font-semibold text-rose-600 hover:text-rose-700 transition-colors min-h-[44px]"
+            className="inline-flex items-center space-x-2 text-xs font-medium text-zinc-600 hover:text-zinc-950 transition-colors"
           >
-            <ArrowLeftIcon className="w-4 h-4" />
+            <ArrowLeftIcon className="w-3.5 h-3.5" />
             <span>Back to Home</span>
           </Link>
 
-          <div>
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold uppercase tracking-wider">
-              {icon}
-              <span>{badge}</span>
-            </div>
+          <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 pt-2">
+            {badge}
           </div>
 
-          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-            {titlePrefix} <span className="text-rose-600">{titleAccent}</span>
+          <h1 className="font-heading text-3xl sm:text-5xl font-bold text-zinc-950 tracking-tight">
+            {titlePrefix} {titleAccent}
           </h1>
 
-          <p className="text-slate-500 text-sm">{subtitle}</p>
+          <p className="text-zinc-500 text-sm">{subtitle}</p>
         </div>
 
-        <div className="space-y-8 text-slate-600 text-sm leading-relaxed text-left">
+        <div className="space-y-8 text-zinc-600 text-sm leading-relaxed text-left">
           {children}
         </div>
       </div>

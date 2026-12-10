@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { CalendarIcon, Bars3Icon, XMarkIcon, ChevronRightIcon, SparklesIcon } from '@heroicons/react/24/outline';
+import { Bars3Icon, XMarkIcon, ArrowUpRightIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 
 interface NavbarProps {
@@ -15,7 +15,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal, onOpenAuditM
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 16);
+      setIsScrolled(window.scrollY > 12);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -57,17 +57,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal, onOpenAuditM
       role="banner"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-xl border-b border-slate-200 py-2.5 shadow-sm text-slate-900'
-          : 'bg-white/85 backdrop-blur-md border-b border-slate-200/60 py-3 sm:py-3.5 text-slate-900'
+          ? 'bg-white/90 backdrop-blur-xl border-b border-slate-200/80 py-3 shadow-[0_4px_24px_-8px_rgba(15,23,42,0.06)] text-slate-900'
+          : 'bg-white/80 backdrop-blur-md border-b border-slate-200/50 py-3.5 text-slate-900'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-3">
-          {/* Official Brand Logo */}
+        <div className="flex items-center justify-between gap-4">
           <Link
             href="/"
             aria-label="Ink Urban Home"
-            className="flex items-center group flex-shrink-0 z-10"
+            className="flex items-center flex-shrink-0 z-10"
             onClick={() => setMobileMenuOpen(false)}
           >
             <img
@@ -82,68 +81,65 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal, onOpenAuditM
           {/* Desktop Navigation Links */}
           <nav
             aria-label="Main Desktop Navigation"
-            className="hidden lg:flex items-center space-x-7 text-xs tracking-wider uppercase font-semibold text-slate-600"
+            className="hidden lg:flex items-center space-x-8 text-[13px] font-medium text-slate-600"
           >
             <Link
               href="/#services"
               onClick={(e) => handleNavClick(e, '/#services')}
-              className="hover:text-rose-600 transition-colors py-2"
+              className="hover:text-slate-900 transition-colors py-1"
             >
-              Services
+              Capabilities
+            </Link>
+            <Link
+              href="/#craftsmanship"
+              onClick={(e) => handleNavClick(e, '/#craftsmanship')}
+              className="hover:text-slate-900 transition-colors py-1"
+            >
+              Architecture
             </Link>
             <Link
               href="/#industries"
               onClick={(e) => handleNavClick(e, '/#industries')}
-              className="hover:text-rose-600 transition-colors py-2"
+              className="hover:text-slate-900 transition-colors py-1"
             >
               Industries
             </Link>
             <Link
               href="/#process"
               onClick={(e) => handleNavClick(e, '/#process')}
-              className="hover:text-rose-600 transition-colors py-2"
+              className="hover:text-slate-900 transition-colors py-1"
             >
               Process
             </Link>
-            <Link href="/case-studies" className="hover:text-rose-600 transition-colors py-2">
+            <Link href="/case-studies" className="hover:text-slate-900 transition-colors py-1">
               Case Studies
-            </Link>
-            <Link
-              href="/#audit-offer"
-              onClick={(e) => handleNavClick(e, '/#audit-offer')}
-              className="hover:text-rose-700 transition-colors text-rose-600 font-bold flex items-center gap-1.5 py-2"
-            >
-              <span>Free Audit</span>
-              <span className="text-[9px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-bold">
-                Free
-              </span>
             </Link>
             <Link
               href="/#faq"
               onClick={(e) => handleNavClick(e, '/#faq')}
-              className="hover:text-rose-600 transition-colors py-2"
+              className="hover:text-slate-900 transition-colors py-1"
             >
               FAQ
             </Link>
           </nav>
 
-          {/* Desktop Action CTAs */}
+          {/* Desktop Tactile Luxury CTAs */}
           <div className="hidden lg:flex items-center space-x-3">
             <button
               type="button"
               onClick={onOpenAuditModal}
-              className="text-xs font-semibold px-4 py-2.5 rounded-xl border border-slate-300 hover:border-slate-400 text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 transition-all duration-150 cursor-pointer min-h-[40px] flex items-center shadow-xs"
+              className="btn-luxury-secondary text-[13px] font-medium px-4 py-2 rounded-full cursor-pointer min-h-[40px] flex items-center"
             >
-              Request Free Audit
+              System review
             </button>
 
             <button
               type="button"
               onClick={onOpenBookingModal}
-              className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl brand-gradient-bg text-white transition-all duration-150 cursor-pointer min-h-[40px]"
+              className="btn-luxury-primary inline-flex items-center space-x-1.5 text-[13px] font-medium px-5 py-2 rounded-full cursor-pointer min-h-[40px]"
             >
-              <CalendarIcon className="w-4 h-4 text-white flex-shrink-0" aria-hidden="true" />
-              <span>Start Your Project</span>
+              <span>Start a project</span>
+              <ArrowUpRightIcon className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
             </button>
           </div>
 
@@ -151,18 +147,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal, onOpenAuditM
           <div className="flex items-center space-x-2 lg:hidden z-10">
             <button
               type="button"
-              onClick={onOpenAuditModal}
-              className="hidden sm:inline-flex items-center text-xs font-semibold px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 bg-white hover:bg-slate-50 min-h-[40px] cursor-pointer"
-            >
-              Free Audit
-            </button>
-
-            <button
-              type="button"
               onClick={onOpenBookingModal}
-              className="text-[11px] font-bold px-3.5 py-2 rounded-xl brand-gradient-bg text-white cursor-pointer min-h-[40px] flex items-center whitespace-nowrap"
+              className="btn-luxury-primary text-xs font-medium px-4 py-2 rounded-full cursor-pointer min-h-[38px] flex items-center whitespace-nowrap"
             >
-              Start Project
+              Start a project
             </button>
 
             <button
@@ -175,7 +163,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal, onOpenAuditM
                 e.stopPropagation();
                 setMobileMenuOpen((prev) => !prev);
               }}
-              className="p-2 rounded-xl border transition-colors cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center text-slate-700 bg-slate-50 border-slate-200 hover:bg-slate-100"
+              className="btn-luxury-secondary p-2 rounded-full cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center text-slate-900"
             >
               {mobileMenuOpen ? (
                 <XMarkIcon className="w-5 h-5" aria-hidden="true" />
@@ -191,73 +179,66 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal, onOpenAuditM
       {mobileMenuOpen && (
         <>
           <div
-            className="fixed inset-0 top-0 bg-slate-900/40 backdrop-blur-xs z-40 lg:hidden animate-fadeIn"
+            className="fixed inset-0 top-0 bg-slate-900/30 backdrop-blur-xs z-40 lg:hidden animate-fadeIn"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
 
           <div
             id="mobile-navigation-drawer"
-            className="absolute top-full left-0 right-0 w-full bg-white border-b border-slate-200 px-4 pt-4 pb-6 space-y-4 shadow-xl z-50 text-slate-900 max-h-[calc(100vh-70px)] overflow-y-auto animate-slideDown"
+            className="absolute top-full left-0 right-0 w-full bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-4 shadow-xl z-50 text-slate-900 max-h-[calc(100vh-64px)] overflow-y-auto animate-slideDown"
           >
-            <nav aria-label="Mobile Navigation" className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs tracking-wider uppercase font-semibold text-slate-700">
+            <nav
+              aria-label="Mobile Navigation"
+              className="divide-y divide-slate-100 text-sm font-medium text-slate-800"
+            >
               <Link
                 href="/#services"
                 onClick={(e) => handleNavClick(e, '/#services')}
-                className="hover:text-rose-600 py-3 px-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-300 transition-all flex items-center justify-between min-h-[48px]"
+                className="py-3.5 flex items-center justify-between hover:text-slate-950"
               >
-                <span>Services</span>
-                <ChevronRightIcon className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                <span>Capabilities</span>
+                <span className="text-xs font-medium text-slate-400 tabular-nums">01</span>
               </Link>
-
+              <Link
+                href="/#craftsmanship"
+                onClick={(e) => handleNavClick(e, '/#craftsmanship')}
+                className="py-3.5 flex items-center justify-between hover:text-slate-950"
+              >
+                <span>Architecture</span>
+                <span className="text-xs font-medium text-slate-400 tabular-nums">02</span>
+              </Link>
               <Link
                 href="/#industries"
                 onClick={(e) => handleNavClick(e, '/#industries')}
-                className="hover:text-rose-600 py-3 px-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-300 transition-all flex items-center justify-between min-h-[48px]"
+                className="py-3.5 flex items-center justify-between hover:text-slate-950"
               >
                 <span>Industries</span>
-                <ChevronRightIcon className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                <span className="text-xs font-medium text-slate-400 tabular-nums">03</span>
               </Link>
-
               <Link
                 href="/#process"
                 onClick={(e) => handleNavClick(e, '/#process')}
-                className="hover:text-rose-600 py-3 px-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-300 transition-all flex items-center justify-between min-h-[48px]"
+                className="py-3.5 flex items-center justify-between hover:text-slate-950"
               >
                 <span>Process</span>
-                <ChevronRightIcon className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                <span className="text-xs font-medium text-slate-400 tabular-nums">04</span>
               </Link>
-
               <Link
                 href="/case-studies"
                 onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-rose-600 py-3 px-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-300 transition-all flex items-center justify-between min-h-[48px]"
+                className="py-3.5 flex items-center justify-between hover:text-slate-950"
               >
                 <span>Case Studies</span>
-                <ChevronRightIcon className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                <span className="text-xs font-medium text-slate-400 tabular-nums">05</span>
               </Link>
-
-              <Link
-                href="/#audit-offer"
-                onClick={(e) => handleNavClick(e, '/#audit-offer')}
-                className="py-3 px-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold flex items-center justify-between min-h-[48px]"
-              >
-                <div className="flex items-center space-x-2">
-                  <SparklesIcon className="w-4 h-4 text-rose-600" aria-hidden="true" />
-                  <span>Free Audit</span>
-                </div>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-white text-rose-700 border border-rose-200 font-bold">
-                  Free
-                </span>
-              </Link>
-
               <Link
                 href="/#faq"
                 onClick={(e) => handleNavClick(e, '/#faq')}
-                className="hover:text-rose-600 py-3 px-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-rose-300 transition-all flex items-center justify-between min-h-[48px]"
+                className="py-3.5 flex items-center justify-between hover:text-slate-950"
               >
                 <span>FAQ</span>
-                <ChevronRightIcon className="w-4 h-4 text-slate-400" aria-hidden="true" />
+                <span className="text-xs font-medium text-slate-400 tabular-nums">06</span>
               </Link>
             </nav>
 
@@ -268,9 +249,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal, onOpenAuditM
                   setMobileMenuOpen(false);
                   onOpenAuditModal();
                 }}
-                className="w-full text-center py-3.5 rounded-xl border border-slate-300 text-slate-800 font-bold text-xs uppercase tracking-wider bg-white hover:bg-slate-50 transition-all cursor-pointer min-h-[48px] flex items-center justify-center"
+                className="btn-luxury-secondary w-full text-center py-3 rounded-full font-medium text-sm cursor-pointer min-h-[46px]"
               >
-                Request Free Video Audit
+                System review
               </button>
 
               <button
@@ -279,9 +260,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal, onOpenAuditM
                   setMobileMenuOpen(false);
                   onOpenBookingModal();
                 }}
-                className="w-full text-center py-3.5 rounded-xl brand-gradient-bg text-white font-bold text-xs uppercase tracking-wider cursor-pointer min-h-[48px] flex items-center justify-center"
+                className="btn-luxury-primary w-full text-center py-3 rounded-full font-medium text-sm cursor-pointer min-h-[46px]"
               >
-                Start Your Project
+                Start a project
               </button>
             </div>
           </div>

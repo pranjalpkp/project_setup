@@ -50,7 +50,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) =
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || !email || !website) {
-      toast.error('Please fill in your name, email, and website/company.');
+      toast.error('Please fill in your name, email, and company or product.');
       return;
     }
     setIsSubmitting(true);
@@ -82,18 +82,18 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) =
   };
 
   const inputClass =
-    'w-full px-4 py-3 sm:py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-base sm:text-xs focus:outline-none focus:border-rose-600 focus:ring-2 focus:ring-rose-600/15 min-h-[46px]';
+    'w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 min-h-[44px] transition-all';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/50 backdrop-blur-xs animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/45 backdrop-blur-xs animate-fadeIn"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
       onClick={handleReset}
     >
       <div
-        className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-t-3xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto text-slate-900 animate-sheetUp"
+        className="luxury-panel relative w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-5 pb-7 sm:p-8 max-h-[90dvh] overflow-y-auto text-slate-900 animate-sheetUp"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1 rounded-full bg-slate-300 mx-auto mb-4 sm:hidden" aria-hidden="true" />
@@ -101,32 +101,32 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) =
         <button
           type="button"
           onClick={handleReset}
-          aria-label="Close strategy session modal"
-          className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 text-slate-500 hover:text-slate-900 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 z-10 cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center transition-colors"
+          aria-label="Close project briefing modal"
+          className="btn-luxury-secondary absolute top-4 right-4 sm:top-5 sm:right-5 p-2 text-slate-600 rounded-full z-10 cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center"
         >
-          <XMarkIcon className="w-5 h-5" aria-hidden="true" />
+          <XMarkIcon className="w-4 h-4" aria-hidden="true" />
         </button>
 
         {step === 1 ? (
           <div className="space-y-5">
-            <div className="space-y-2 text-left pr-8">
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold uppercase tracking-wider">
-                <CalendarIcon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
-                <span>30-Min Architecture Discovery</span>
+            <div className="space-y-2 text-left pr-10">
+              <div className="inline-flex items-center space-x-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+                <span className="w-4 h-[1.5px] bg-[#E11D48]" aria-hidden="true" />
+                <span>30-Minute Discovery Call</span>
               </div>
               <h3 id="booking-modal-title" className="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
-                Schedule Your Project Strategy Briefing
+                Schedule a project briefing
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600">
-                Direct consultation with Ink Urban senior architects covering software specs, growth funnels, AI automation, and delivery roadmap.
+              <p className="text-sm text-slate-600">
+                Meet directly with our senior software architects to scope product requirements, cloud architecture, and delivery timeline.
               </p>
             </div>
 
             <div className="space-y-2 text-left">
-              <span className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                Select Preferred Time Slot:
+              <span className="block text-xs font-medium text-slate-700">
+                Preferred time slot
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="Time slots">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2" role="radiogroup" aria-label="Time slots">
                 {[
                   'Tomorrow, 3:00 PM EST',
                   'Tomorrow, 7:00 PM GMT',
@@ -138,10 +138,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) =
                     role="radio"
                     aria-checked={selectedDate === slot}
                     onClick={() => setSelectedDate(slot)}
-                    className={`p-3 rounded-xl text-xs font-semibold text-center border transition-all min-h-[46px] flex items-center justify-center cursor-pointer ${
+                    className={`p-2.5 rounded-xl text-xs font-medium text-center transition-all min-h-[44px] flex items-center justify-center cursor-pointer ${
                       selectedDate === slot
-                        ? 'brand-gradient-bg text-white border-rose-600 shadow-sm'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-100'
+                        ? 'btn-luxury-primary'
+                        : 'btn-luxury-secondary text-slate-700'
                     }`}
                   >
                     {slot}
@@ -152,26 +152,26 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) =
 
             <form onSubmit={handleBook} className="space-y-4 text-left">
               <div>
-                <label htmlFor="booking-focus" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                  Primary Project Focus *
+                <label htmlFor="booking-focus" className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Primary focus *
                 </label>
                 <select
                   id="booking-focus"
                   value={projectFocus}
                   onChange={(e) => setProjectFocus(e.target.value)}
-                  className={`${inputClass} font-medium`}
+                  className={inputClass}
                 >
-                  <option value="software">Custom Software &amp; SaaS Platform Development</option>
-                  <option value="growth">Growth Engineering, CRO &amp; Performance Marketing</option>
-                  <option value="aiml">AI &amp; Machine Learning Workflow Automation</option>
-                  <option value="transformation">Full-Cycle Digital Transformation (Software + Growth + AI)</option>
+                  <option value="software">Custom Web &amp; SaaS Product Engineering</option>
+                  <option value="cloud">Cloud Architecture &amp; Microservice APIs</option>
+                  <option value="aiml">Applied AI, RAG &amp; Workflow Automation</option>
+                  <option value="transformation">End-to-End Platform Modernization</option>
                 </select>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label htmlFor="booking-name" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                    Your Full Name *
+                  <label htmlFor="booking-name" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    Full name *
                   </label>
                   <input
                     id="booking-name"
@@ -179,14 +179,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) =
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Alex Rivera"
+                    placeholder="Alex Rivera"
                     className={inputClass}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="booking-email" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                    Work Email *
+                  <label htmlFor="booking-email" className="block text-xs font-medium text-slate-700 mb-1.5">
+                    Work email *
                   </label>
                   <input
                     id="booking-email"
@@ -194,15 +194,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) =
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="alex@enterprise.com"
+                    placeholder="alex@company.com"
                     className={inputClass}
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="booking-website" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                  Company / Product Domain *
+                <label htmlFor="booking-website" className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Company or product domain *
                 </label>
                 <input
                   id="booking-website"
@@ -210,58 +210,58 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) =
                   required
                   value={website}
                   onChange={(e) => setWebsite(e.target.value)}
-                  placeholder="https://yourcompany.com"
+                  placeholder="https://company.com"
                   className={inputClass}
                 />
               </div>
 
               <div>
-                <label htmlFor="booking-notes" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                  Key Requirements / Objective (Optional)
+                <label htmlFor="booking-notes" className="block text-xs font-medium text-slate-700 mb-1.5">
+                  Project scope or goals (optional)
                 </label>
                 <textarea
                   id="booking-notes"
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="e.g., Custom multi-tenant SaaS dashboard with automated AI workflows..."
-                  className="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 text-base sm:text-xs focus:outline-none focus:border-rose-600 focus:ring-2 focus:ring-rose-600/15"
+                  placeholder="Brief summary of product scope, target launch, or technical stack..."
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:bg-white focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 transition-all"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 rounded-xl brand-gradient-bg text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 min-h-[48px] cursor-pointer"
+                className="btn-luxury-crimson w-full py-3.5 rounded-full font-medium text-sm flex items-center justify-center space-x-2 min-h-[48px] cursor-pointer"
               >
-                <CalendarIcon className="w-4 h-4 text-white flex-shrink-0" aria-hidden="true" />
-                <span>{isSubmitting ? 'Reserving Session...' : 'Confirm Strategy Briefing'}</span>
+                <CalendarIcon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                <span>{isSubmitting ? 'Reserving session...' : 'Confirm project briefing'}</span>
               </button>
             </form>
 
-            <div className="flex items-center justify-center space-x-4 text-xs text-slate-500 pt-1">
+            <div className="flex items-center justify-center space-x-5 text-xs text-slate-500 pt-1">
               <span className="flex items-center space-x-1">
-                <ClockIcon className="w-3.5 h-3.5 text-rose-600 flex-shrink-0" aria-hidden="true" />
-                <span>30 Mins Duration</span>
+                <ClockIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>30 minutes</span>
               </span>
               <span className="flex items-center space-x-1">
-                <GlobeAltIcon className="w-3.5 h-3.5 text-rose-600 flex-shrink-0" aria-hidden="true" />
+                <GlobeAltIcon className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Google Meet / Zoom</span>
               </span>
             </div>
           </div>
         ) : (
           <div className="space-y-6 text-center py-6">
-            <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
-              <CheckCircleIcon className="w-10 h-10" aria-hidden="true" />
+            <div className="w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mx-auto">
+              <CheckCircleIcon className="w-8 h-8" aria-hidden="true" />
             </div>
 
             <div className="space-y-2">
               <h3 className="font-heading text-2xl font-bold text-slate-900">
-                Strategy Briefing Scheduled!
+                Briefing Scheduled
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-                We have reserved <strong className="text-rose-600">{selectedDate}</strong> for <strong>{name}</strong>. A calendar invite with video conference credentials has been dispatched to <strong>{email}</strong>.
+              <p className="text-sm text-slate-600 max-w-md mx-auto">
+                Reserved <strong className="text-slate-900">{selectedDate}</strong> for <strong>{name}</strong>. Calendar details have been sent to <strong>{email}</strong>.
               </p>
             </div>
 
@@ -273,9 +273,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose }) =
             <button
               type="button"
               onClick={handleReset}
-              className="px-6 py-3 rounded-xl brand-gradient-bg text-white font-bold text-xs uppercase tracking-wider min-h-[46px] cursor-pointer"
+              className="btn-luxury-primary px-7 py-3 rounded-full font-medium text-sm min-h-[44px] cursor-pointer"
             >
-              Done &amp; Close
+              Close
             </button>
           </div>
         )}
