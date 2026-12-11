@@ -130,40 +130,40 @@ export const caseStudiesData: CaseStudy[] = [
     slug: 'ecommerce-growth-cro-engine',
     clientType: 'Global E-Commerce & DTC Scaleup',
     location: 'Metropolitan Direct-to-Consumer',
-    niche: 'Growth, Marketing & CRO Engineering',
-    tagline: 'Headless Commerce & Full-Funnel Growth',
-    headline: '+240% Revenue Surge via Headless Next.js Storefront, CRO Funnel Architecture, and Programmatic SEO Engines',
-    summary: 'A rapidly scaling omnichannel lifestyle brand was hemorrhaging customers due to a bloated Shopify template with 4.5s mobile load times, high checkout drop-offs, and disjointed ad acquisition. Ink Urban built a bespoke headless commerce platform, engineered high-converting checkout flows, and deployed automated programmatic SEO engines, driving a 240% increase in revenue.',
-    challenge: 'Sluggish template architecture causing severe mobile cart abandonment and escalating customer acquisition costs (CAC) across paid channels.',
+    niche: 'Headless Commerce & Full-Stack Engineering',
+    tagline: 'Custom Storefront & Checkout Architecture',
+    headline: 'Rebuilding a Legacy Storefront into a Sub-Second Headless Commerce Platform (+240% Revenue)',
+    summary: 'A rapidly scaling omnichannel lifestyle brand was held back by a monolithic template with 4.5s mobile load times and rigid checkout flows. Ink Urban architected a custom headless Next.js commerce platform with unified Stripe/Apple Pay APIs and real-time catalog indexing, driving a 240% increase in revenue.',
+    challenge: 'Sluggish monolithic storefront architecture causing severe checkout drop-off and limited backend extensibility.',
     challengePoints: [
-      'Shopify template bogged down by 40+ third-party scripts resulting in a 32/100 mobile Lighthouse performance score.',
-      'A 68% shopping cart abandonment rate caused by friction in multi-page checkout and missing localized payment gateways.',
-      'Flat organic search presence with zero programmatic landing pages for high-intent long-tail commercial keywords.'
+      'Legacy storefront bogged down by 40+ third-party scripts resulting in 4.5s mobile load times.',
+      'A 68% checkout abandonment rate caused by multi-page redirects and missing localized payment APIs.',
+      'Rigid catalog data model unable to support multi-region pricing and real-time inventory sync.'
     ],
-    solution: 'Replaced the legacy storefront with a headless Next.js edge application, optimized checkout pathways, and automated organic search growth engines.',
+    solution: 'Replaced the legacy storefront with a custom headless Next.js platform, unified checkout APIs, and edge-cached catalog delivery.',
     solutionPoints: [
-      'Engineered an instant, sub-0.5s headless storefront using Next.js 15, Tailwind CSS, and edge caching.',
-      'Implemented a 1-click slide-out checkout drawer with Apple Pay, Google Pay, and localized multi-currency support.',
-      'Built a programmatic SEO entity architecture that automatically deployed 300+ high-ranking category landing pages.'
+      'Engineered an instant, sub-0.5s headless storefront using Next.js 15, TypeScript, and Cloudflare Edge caching.',
+      'Implemented a 1-click slide-out checkout drawer with Apple Pay, Google Pay, and multi-currency Stripe Elements.',
+      'Built an automated catalog indexing pipeline syncing 300+ dynamic product collections in real time.'
     ],
-    techStack: ['Next.js 15 Headless', 'React 19', 'Tailwind CSS', 'Shopify Storefront API', 'Stripe Elements', 'Cloudflare Edge'],
+    techStack: ['Next.js 15 Headless', 'React 19', 'TypeScript', 'Shopify Storefront API', 'Stripe Elements', 'Cloudflare Edge'],
     metrics: [
       { label: 'Revenue Growth', value: '+240%', change: 'Year-over-Year', description: 'Net top-line brand revenue expansion' },
-      { label: 'Conversion Rate', value: '4.6%', change: 'From 1.3%', description: '3.5x boost in mobile visitors completing purchase' },
-      { label: 'Page Load Speed', value: '0.4s', change: '99/100 Core Vitals', description: 'Instant page transitions across mobile devices' }
+      { label: 'Checkout Conversion', value: '4.6%', change: 'From 1.3%', description: '3.5x boost in mobile visitors completing purchase' },
+      { label: 'Page Load Speed', value: '0.4s', change: 'Sub-second Edge', description: 'Instant transitions across mobile devices' }
     ],
     beforeAfter: [
-      { metric: 'Mobile Page Load (LCP)', before: '4.5s', after: '0.42s', impact: '90% Faster Page Delivery' },
-      { metric: 'Mobile Conversion Rate', before: '1.3%', after: '4.6%', impact: '+253% Conversion Lift' },
-      { metric: 'Customer Acquisition Cost (CAC)', before: '$64.00', after: '$22.50', impact: '65% Cheaper Customer Acquisition' },
-      { metric: 'Organic Search Traffic', before: '12,000 / mo', after: '94,000 / mo', impact: '7.8x Organic Inbound Surge' }
+      { metric: 'Mobile Page Load (LCP)', before: '4.5s', after: '0.42s', impact: '90% Faster Delivery' },
+      { metric: 'Checkout Conversion Rate', before: '1.3%', after: '4.6%', impact: '+253% Conversion Lift' },
+      { metric: 'Customer Acquisition Cost (CAC)', before: '$64.00', after: '$22.50', impact: '65% Lower Acquisition Cost' },
+      { metric: 'Monthly Platform Sessions', before: '12,000 / mo', after: '94,000 / mo', impact: '7.8x Qualified Traffic' }
     ],
     deliverables: [
       'Sub-second headless Next.js storefront integrated with Shopify and Stripe',
       'High-converting 1-click slide-out cart and checkout drawer architecture',
-      'Programmatic SEO catalog engine ranking for 300+ commercial keywords',
-      'Advanced conversion tracking, server-side Google Tag Manager, and Meta CAPI',
-      'Automated email/SMS lifecycle retention workflows and cohort analytics'
+      'Automated multi-region catalog engine supporting 300+ dynamic collections',
+      'Server-side event telemetry and attribution pipeline',
+      'Automated lifecycle webhook workflows and cohort analytics'
     ],
     quote: {
       text: "Switching to Ink Urban's custom headless build and growth funnel was the single highest-ROI decision we made. Our site is blazing fast, conversion rates tripled, and our revenue has never been higher.",

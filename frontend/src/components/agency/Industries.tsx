@@ -1,172 +1,195 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  BuildingOffice2Icon, 
-  ShoppingBagIcon,
-  CheckBadgeIcon,
-  ArrowRightIcon,
-  RectangleStackIcon,
-  BanknotesIcon,
-  HeartIcon,
-  TruckIcon
-} from '@heroicons/react/24/outline';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRightIcon } from '@heroicons/react/24/outline';
+import { SectionHeader } from '@/components/agency/SectionHeader';
+import { useAgencyModals } from '@/components/agency/SiteShell';
 
 interface IndustriesProps {
-  onOpenBookingModal: () => void;
+  onOpenBookingModal?: () => void;
 }
 
+const niches = [
+  {
+    id: 'saas',
+    name: 'SaaS & Tech',
+    tagline: 'Multi-tenant platforms and high-throughput APIs',
+    problem:
+      'Monolithic codebases slowing feature velocity, creating tenant isolation gaps, and driving trial churn.',
+    solution:
+      'Modular Next.js and Spring Boot platforms with RBAC workspaces, billing automation, and sub-250ms edge APIs.',
+    metric: '3.8x trial activation',
+  },
+  {
+    id: 'fintech',
+    name: 'FinTech & Banking',
+    tagline: 'Encrypted transaction workflows and anomaly detection',
+    problem:
+      'Rigid legacy systems slowing down transaction clearing and complicating audit compliance.',
+    solution:
+      'Zero-trust encrypted microservices, real-time ML anomaly detection, and automated compliance reporting.',
+    metric: '99.4% anomaly precision',
+  },
+  {
+    id: 'ecommerce',
+    name: 'Commerce & Retail',
+    tagline: 'Headless storefronts, inventory sync, and checkout APIs',
+    problem:
+      'Plugin-heavy storefronts with slow mobile checkout, fragmented inventory sync, and high cart drop-off.',
+    solution:
+      'Custom headless commerce in Next.js, unified Stripe/payment APIs, and real-time ERP inventory pipelines.',
+    metric: '+240% revenue growth',
+  },
+  {
+    id: 'healthtech',
+    name: 'HealthTech & Medical',
+    tagline: 'Compliant patient intake, telehealth, and pharmacy portals',
+    problem:
+      'Disconnected clinical workflows and manual intake queues creating operational bottlenecks.',
+    solution:
+      'Encrypted patient and pharmacy portals, automated AI triage workflows, and seamless EHR integrations.',
+    metric: '3.2x operational throughput',
+  },
+  {
+    id: 'corporate',
+    name: 'Legal & Enterprise',
+    tagline: 'Secure client portals and automated document intelligence',
+    problem:
+      'Manual contract review, fragmented client file exchange, and slow internal knowledge retrieval.',
+    solution:
+      'Encrypted client data rooms, private RAG knowledge assistants, and automated document parsing pipelines.',
+    metric: '80% faster doc review',
+  },
+  {
+    id: 'logistics',
+    name: 'Logistics & Ops',
+    tagline: 'Automated dispatch and predictive fleet analytics',
+    problem:
+      'Manual back-office verification causing bottlenecks in cross-border dispatch and documentation.',
+    solution:
+      'Multi-agent AI pipelines automating document verification and real-time inventory forecasting.',
+    metric: '85% manual ops saved',
+  },
+];
+
+const LUXURY_EASE = [0.22, 1, 0.36, 1] as const;
+
 export const Industries: React.FC<IndustriesProps> = ({ onOpenBookingModal }) => {
+  const { openBookingModal } = useAgencyModals();
+  const handleBook = onOpenBookingModal ?? openBookingModal;
   const [activeNiche, setActiveNiche] = useState(0);
 
-  const niches = [
-    {
-      id: "saas",
-      name: "SaaS & Tech",
-      icon: RectangleStackIcon,
-      tagline: "Multi-Tenant Platforms & High-Throughput APIs",
-      problem: "Complex product features explained poorly, leading to slow onboarding and high trial churn.",
-      solution: "Interactive product walkthroughs, frictionless self-serve billing, and sub-300ms edge APIs.",
-      metric: "3.8x Trial Activation"
-    },
-    {
-      id: "fintech",
-      name: "FinTech & Banking",
-      icon: BanknotesIcon,
-      tagline: "Encrypted Transaction Gateways & Predictive Fraud ML",
-      problem: "Rigid legacy architectures failing compliance, slowing down transactions, and vulnerable to anomalous fraud.",
-      solution: "Zero-trust encrypted microservices, real-time ML anomaly detection, and automated regulatory reporting.",
-      metric: "99.4% Anomaly Precision"
-    },
-    {
-      id: "ecommerce",
-      name: "E-Commerce & DTC",
-      icon: ShoppingBagIcon,
-      tagline: "Headless Storefronts & 1-Click Checkout Drawers",
-      problem: "Bloated templates with 4+ second load times causing 70%+ shopping cart abandonment.",
-      solution: "Next.js 15 headless commerce, instant slide-out checkout, and programmatic SEO catalog engines.",
-      metric: "+240% Revenue Growth"
-    },
-    {
-      id: "healthtech",
-      name: "HealthTech & Medical",
-      icon: HeartIcon,
-      tagline: "HIPAA-Ready Patient Intake & Telehealth Systems",
-      problem: "Fragmented clinical portals with high drop-off rates on outdated patient intake forms.",
-      solution: "Encrypted patient portals, automated AI appointment triage, and seamless EHR integrations.",
-      metric: "3.2x Patient Inquiries"
-    },
-    {
-      id: "corporate",
-      name: "Legal & Consulting",
-      icon: BuildingOffice2Icon,
-      tagline: "Prestige Partner Portfolios & Secure Client Rooms",
-      problem: "Outdated web presence undermining prestige and losing institutional retainers to global competitors.",
-      solution: "Editorial typography, encrypted document upload gateways, and structured search engine entity graphs.",
-      metric: "3.4x Retainer Wins"
-    },
-    {
-      id: "logistics",
-      name: "Logistics & Operations",
-      icon: TruckIcon,
-      tagline: "Autonomous Workflow Dispatch & Predictive Fleet Analytics",
-      problem: "Manual back-office coordination causing costly delays in cross-border dispatch and paperwork clearance.",
-      solution: "Multi-agent autonomous AI pipelines automating document verification and real-time inventory forecasting.",
-      metric: "85% Manual Ops Saved"
-    }
-  ];
-
   const current = niches[activeNiche];
-  const CurrentIcon = current.icon;
 
   return (
-    <section 
-      id="industries" 
+    <section
+      id="industries"
       aria-labelledby="industries-heading"
-      className="py-14 sm:py-16 bg-[#0A0C14] relative border-t border-slate-800"
+      className="py-16 sm:py-24 bg-slate-50 border-b border-slate-200/80"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/25 text-rose-400 text-xs font-semibold uppercase tracking-wider">
-            <BuildingOffice2Icon className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Vertical Industry Expertise</span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+        <SectionHeader
+          headingId="industries-heading"
+          eyebrow="Industries"
+          title="Engineered for your"
+          highlight="domain requirements."
+          description="Software architectures, security controls, and AI workflows tailored to your industry's compliance and operational scale."
+        />
+
+        <div className="luxury-panel rounded-2xl overflow-hidden">
+          <div
+            className="flex items-center border-b border-slate-200/80 bg-slate-50/80 px-3 sm:px-6 overflow-x-auto no-scrollbar"
+            role="tablist"
+            aria-label="Target industries"
+          >
+            {niches.map((niche, idx) => {
+              const isSelected = activeNiche === idx;
+              return (
+                <button
+                  key={niche.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveNiche(idx)}
+                  className={`relative flex-shrink-0 py-3.5 sm:py-4 px-3.5 sm:px-5 text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[46px] ${
+                    isSelected ? 'text-slate-900' : 'text-slate-500 hover:text-slate-900'
+                  }`}
+                >
+                  <span>{niche.name}</span>
+                  {isSelected && (
+                    <motion.span
+                      layoutId="industries-tab-underline"
+                      transition={{ duration: 0.25, ease: LUXURY_EASE }}
+                      className="absolute left-2 right-2 bottom-0 h-[2px] bg-[#E11D48]"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
 
-          <h2 id="industries-heading" className="font-heading text-3xl sm:text-4xl font-bold text-white">
-            Engineered For Your <span className="brand-gradient-text">Specific Business Model</span>
-          </h2>
-          <p className="text-slate-400 text-sm sm:text-base">
-            Custom software architectures, growth funnels, and automated AI systems built around your industry&apos;s workflows, compliance needs, and customer psychology.
-          </p>
-        </div>
-
-        {/* Compact Industry Tabs */}
-        <div className="mt-8 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Target industries">
-          {niches.map((niche, idx) => {
-            const isSelected = activeNiche === idx;
-            return (
-              <button
-                key={niche.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveNiche(idx)}
-                className={`px-4 py-2.5 sm:py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer min-h-[44px] ${
-                  isSelected
-                    ? 'brand-gradient-bg text-white border-rose-500 shadow-md scale-102'
-                    : 'bg-[#0F1320] text-slate-300 border-slate-800 hover:border-rose-400/50 hover:text-white'
-                }`}
+          <div className="p-5 sm:p-9 bg-white">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.2, ease: LUXURY_EASE }}
+                className="space-y-6 sm:space-y-8"
               >
-                {niche.name}
-              </button>
-            );
-          })}
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200/80">
+                  <div className="space-y-1">
+                    <h3 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+                      {current.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600">{current.tagline}</p>
+                  </div>
+                  <div className="text-left sm:text-right">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                      Measured Outcome
+                    </div>
+                    <div className="font-heading text-xl font-bold text-emerald-700">
+                      {current.metric}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                  <div className="p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                      System Bottleneck
+                    </div>
+                    <p className="text-sm text-slate-700 leading-relaxed">{current.problem}</p>
+                  </div>
+                  <div className="p-4 sm:p-5 rounded-xl bg-white border border-slate-200/90 shadow-xs space-y-2">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#E11D48]">
+                      Engineering Solution
+                    </div>
+                    <p className="text-sm text-slate-900 leading-relaxed font-medium">
+                      {current.solution}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <span className="text-xs text-slate-500">
+                    Includes security hardening, design system tokens, and full repository handover.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleBook}
+                    className="btn-luxury-primary w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-6 py-3 rounded-full font-medium text-sm cursor-pointer min-h-[44px]"
+                  >
+                    <span>Discuss {current.name}</span>
+                    <ArrowUpRightIcon className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
-
-        {/* Compact Active Industry Card */}
-        <div className="mt-6 p-5 sm:p-8 rounded-2xl glass-panel-dark-brand border border-rose-500/30 shadow-xl max-w-4xl mx-auto space-y-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-            <div className="flex items-center space-x-3">
-              <div className="w-11 h-11 rounded-xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-300 flex-shrink-0">
-                <CurrentIcon className="w-6 h-6" aria-hidden="true" />
-              </div>
-              <div>
-                <h3 className="text-lg sm:text-xl font-bold text-white">{current.name}</h3>
-                <p className="text-xs font-medium text-rose-300">{current.tagline}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-[#07080C] border border-rose-500/30 text-rose-300 text-xs font-bold self-start sm:self-auto">
-              <CheckBadgeIcon className="w-4 h-4 text-emerald-400 flex-shrink-0" aria-hidden="true" />
-              <span>Target Outcome: {current.metric}</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-[13px]">
-            <div className="p-4 rounded-xl bg-[#090C16] border border-slate-800 space-y-1">
-              <span className="font-bold uppercase tracking-wider text-red-400 block text-[11px]">The Industry Challenge</span>
-              <p className="text-slate-300 leading-relaxed">{current.problem}</p>
-            </div>
-            <div className="p-4 rounded-xl bg-[#090C16] border border-rose-500/20 space-y-1">
-              <span className="font-bold uppercase tracking-wider text-rose-300 block text-[11px]">The Ink Urban Solution</span>
-              <p className="text-slate-300 leading-relaxed">{current.solution}</p>
-            </div>
-          </div>
-
-          <div className="flex justify-end pt-2">
-            <button
-              type="button"
-              onClick={onOpenBookingModal}
-              className="w-full sm:w-auto px-5 py-3 rounded-xl brand-gradient-bg text-white font-bold text-xs uppercase tracking-wider shadow-md hover:scale-105 transition-all flex items-center justify-center space-x-2 cursor-pointer min-h-[44px]"
-            >
-              <span>Build For {current.name}</span>
-              <ArrowRightIcon className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
       </div>
     </section>
   );

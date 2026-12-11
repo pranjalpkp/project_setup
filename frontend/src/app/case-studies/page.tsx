@@ -2,25 +2,26 @@ import type { Metadata } from 'next';
 import { CaseStudiesIndexView } from './CaseStudiesIndexView';
 
 export const metadata: Metadata = {
-  title: 'Empirical Case Studies & Performance Benchmarks | Ink Urban',
-  description: 'Explore verified empirical case studies detailing how Ink Urban engineers custom software SaaS platforms, scales high-converting growth funnels, and deploys autonomous AI/ML workflows for global ventures.',
+  title: 'Engineering Case Studies & Benchmarks | Ink Urban',
+  description:
+    'Explore verified engineering case studies detailing how Ink Urban architects multi-tenant SaaS platforms, headless commerce systems, and autonomous AI workflows for global teams.',
   keywords: [
     'Ink Urban case studies',
-    'custom software case study',
-    'SaaS development benchmarks',
-    'AI automation results',
-    'conversion rate optimization case study',
-    'programmatic SEO results',
-    'Core Web Vitals benchmarks'
+    'custom software engineering case study',
+    'SaaS architecture benchmarks',
+    'enterprise AI automation results',
+    'headless commerce engineering',
+    'distributed systems performance',
   ],
   alternates: {
     canonical: 'https://inkurban.in/case-studies',
   },
   openGraph: {
-    title: 'Empirical Case Studies & Performance Benchmarks | Ink Urban',
-    description: 'Verified empirical results: Sub-280ms API latencies, +240% revenue growth, and 85% manual operations saved with custom software, growth funnels, and AI/ML pipelines.',
+    title: 'Engineering Case Studies & Benchmarks | Ink Urban',
+    description:
+      'Verified engineering results: Sub-280ms API latencies, +240% revenue expansion, and 85% manual operations automated across custom software and AI systems.',
     url: 'https://inkurban.in/case-studies',
-    siteName: 'Ink Urban LLP',
+    siteName: 'Ink Urban',
     images: [
       {
         url: '/images/ink_logo.png',
@@ -34,7 +35,8 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Case Studies & Benchmarks | Ink Urban',
-    description: 'Empirical results from custom software builds, growth engineering, and AI automation.',
+    description:
+      'Empirical benchmarks from custom SaaS engineering, cloud architecture, and applied AI systems.',
     images: ['/images/ink_logo.png'],
   },
 };
